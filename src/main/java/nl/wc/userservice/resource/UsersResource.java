@@ -2,7 +2,7 @@ package nl.wc.userservice.resource;
 
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
-import nl.wc.userservice.model.Auth;
+import nl.wc.userservice.model.UserDto;
 import nl.wc.userservice.model.LoginRequest;
 import nl.wc.userservice.model.User;
 import nl.wc.userservice.service.UserService;
@@ -38,7 +38,7 @@ public class UsersResource {
 
     @POST
     @Path("login")
-    public Auth login(LoginRequest request) {
+    public UserDto login(LoginRequest request) {
         return userService.login(request.getUsername(), request.getPassword());
     }
 

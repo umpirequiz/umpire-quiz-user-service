@@ -7,7 +7,7 @@ import jakarta.ws.rs.BadRequestException;
 import nl.wc.userservice.dao.UserDao;
 import nl.wc.userservice.exceptions.UserExistsException;
 import nl.wc.userservice.exceptions.UserIdsDontMatchException;
-import nl.wc.userservice.model.Auth;
+import nl.wc.userservice.model.UserDto;
 import nl.wc.userservice.model.User;
 import nl.wc.userservice.util.PassUtil;
 import nl.wc.userservice.util.TokenUtil;
@@ -49,14 +49,14 @@ public class UserService {
         return u;
     }
 
-    public Auth login(String username, String password) {
+    public UserDto login(String username, String password) {
 
         try {
             var u = dao.findByUsernameAndPassword(username, passUtil.digest(username, password));
             if (u == null) {
                 return null;
             }
-            return new Auth(username, tokenUtil.issueToken(u));
+            return new UserDto(username, tokenUtil.issueToken(u), u.isAdmin());
         } catch (NoResultException e) {
             throw new BadRequestException("User not found", e);
         }

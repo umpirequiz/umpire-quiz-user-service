@@ -1,6 +1,6 @@
 package nl.wc.userservice.resource;
 
-import nl.wc.userservice.model.Auth;
+import nl.wc.userservice.model.UserDto;
 import nl.wc.userservice.model.LoginRequest;
 import nl.wc.userservice.model.User;
 import nl.wc.userservice.service.UserService;
@@ -41,7 +41,7 @@ class UsersResourceTest {
     @Test
     void login() {
         when(userServiceMock.login(anyString(), anyString()))
-                .thenReturn(new Auth());
+                .thenReturn(new UserDto());
         LoginRequest request = new LoginRequest();
         request.setUsername("peter");
         request.setPassword("peter");

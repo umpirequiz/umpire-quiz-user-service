@@ -3,21 +3,24 @@ package nl.wc.userservice.model;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 
-class AuthTest {
+class UserDtoTest {
 
     @Test
-    void authCreationTest() {
-        Auth u = new Auth();
-        Auth u2 = new Auth( "u", " ");
-        u2.setUsername("peter");
+    void userDtoCreationTest() {
+        UserDto u = new UserDto();
         u.setToken("peter");
         u.setUsername("peter");
+        u.setAdmin(false);
 
-        assertThat(u2.getUsername()).isEqualTo("peter");
+        UserDto u2 = new UserDto( "u", " ", true);
+        u2.setUsername("peter");
+
         assertThat(u.getUsername()).isEqualTo("peter");
         assertThat(u.getToken()).isEqualTo("peter");
+        assertThat(u.isAdmin()).isEqualTo(false);
+
+        assertThat(u2.getUsername()).isEqualTo("peter");
     }
 
 }

@@ -1,18 +1,17 @@
 package nl.wc.userservice.model;
 
-import java.util.List;
-
-public class Auth {
+public class UserDto {
     private String username;
     private String token;
+    private boolean isAdmin;
 
-
-    public Auth() {
+    public UserDto() {
     }
 
-    public Auth(String username, String token) {
+    public UserDto(String username, String token, boolean isAdmin) {
         setUsername(username);
         setToken(token);
+        setAdmin(isAdmin);
     }
 
     public String getUsername() {
@@ -31,5 +30,11 @@ public class Auth {
         this.token = token;
     }
 
+    public boolean isAdmin() {
+        return isAdmin;
+    }
 
+    public void setAdmin(boolean admin) {
+        isAdmin = admin;
+    }
 }
