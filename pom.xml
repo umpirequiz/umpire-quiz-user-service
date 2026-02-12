@@ -4,9 +4,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.example</groupId>
+    <groupId>nl.wc.umpire_quiz</groupId>
     <artifactId>user-service</artifactId>
-    <version>0.4.0</version>
+    <version>0.8.0</version>
     <name>user-service</name>
     <packaging>war</packaging>
 
@@ -183,6 +183,14 @@
                 <configuration>
                     <images>
                         <image>
+                            <build>
+                                <dockerFile>${project.basedir}/Dockerfile</dockerFile>
+                                <tags>
+                                    <tag>latest</tag>
+                                    <tag>${project.version}</tag>
+                                </tags>
+                            </build>
+                            <registry>docker.io</registry>
                             <removeNamePattern>bramjanssens/umpire-quiz-user-service:**</removeNamePattern>
                             <name>bramjanssens/umpire-quiz-user-service</name>
                             <build>
